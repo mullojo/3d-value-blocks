@@ -18,10 +18,10 @@ for (const item of items) {
 const base = new URL('https://example.github.io/value-blocks/gallery.html');
 for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
   const target = match[1];
-  if (target.startsWith('#')) continue;
+  if (target.startsWith('#') || target === 'https://mullojo.github.io/3d-value-blocks/gallery.html') continue;
   const resolved = new URL(target, base);
   assert(resolved.pathname.startsWith('/value-blocks/'), `Asset escapes repository prefix: ${target}`);
-  assert(fs.existsSync(path.join(root, decodeURIComponent(target))), `Missing gallery asset: ${target}`);
+  assert(fs.existsSync(path.join(root, decodeURIComponent(resolved.pathname.slice('/value-blocks/'.length)))), `Missing gallery asset: ${target}`);
 }
 assert(fs.existsSync(path.join(root, '.nojekyll')));
 assert(fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('href="gallery.html"'));

@@ -30,8 +30,19 @@ createApp({
     const panX=ref(0),panY=ref(0),dragMode=ref('orbit');
     const dragging = ref(false), copyStatus = ref(''), reducedMotion = ref(false);
     const layouts = [{ id: 'single', label: 'Single' }, { id: 'stack', label: 'Stack' }, { id: 'cluster', label: 'Cluster' }, { id: 'cubit', label: 'Cubit · 27' }, { id: 'hundred', label: '100' }, { id: 'thousand', label: '1,000' }, { id: 'year', label: 'Year · 9,855' }, { id: 'sixtyK', label: '60k' }, { id: 'hundredK', label: '100k' }, { id: 'fill', label: 'Fill' }];
+    const labViews = [
+      {id:'counts',label:'Counts'}, {id:'time',label:'Time'},
+      {id:'journal',label:'Journal'}, {id:'inputs',label:'Inputs'}, {id:'types',label:'Types'}
+    ];
     const activePane=ref('blocks'),typesVisited=ref(false);
     const sceneMode=ref('counts'),timeScope=ref('day'),timeShape=ref('columns'),timeYearLayout=ref('gallery'),timeSpacing=ref('compact');
+    const activeView=computed(()=>activePane.value==='blocks'?sceneMode.value:activePane.value);
+    function syncViewFromUrl(){
+      const fragment=window.location.hash.slice(1);
+      const view=labViews.find(option=>option.id===fragment)?.id ?? 'counts';
+      if(view==='counts'||view==='time')setSceneMode(view);
+      else activePane.value=view;
+    }
     const today=new Date(),todayISO=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
     const timeAnchor=ref(todayISO),selectedDate=ref(todayISO),timeFirst=ref(1),timeSeed=ref(1),timeMin=ref(10),timeMax=ref(20),timeOverrides=ref({}),timeColorMode=ref('random');
     const weekdayFamilies=['sky','violet','rose','amber','emerald','cyan','blue'];
@@ -202,7 +213,7 @@ createApp({
       queue.setTarget(cells.length, { reset, animate: dropEnabled.value && !reducedMotion.value, rate: buildRate.value });
     }, { flush: 'post' });
     watch(activePane,value=>{if(value==='types')typesVisited.value=true;gpuRenderer?.setEnabled(value==='blocks'&&useGpu.value);});
-    function inspectJournal(entry){setSceneMode('counts');layout.value='fill';count.value=entry.count;countShape.value='volume';family.value=entry.color;colorMode.value='solid';dropEnabled.value=false;setCountView();zoom.value=1.5;window.scrollTo({top:0,behavior:'instant'});}
+    function inspectJournal(entry){setSceneMode('counts');if(window.location.hash!=='#counts')window.location.hash='counts';layout.value='fill';count.value=entry.count;countShape.value='volume';family.value=entry.color;colorMode.value='solid';dropEnabled.value=false;setCountView();zoom.value=1.5;window.scrollTo({top:0,behavior:'instant'});}
     watch(buildRate, value => queue.setRate(value));
     watch([useGpu, desiredCount, layout, seed, epoch, timeModel, sceneMode, countModel], (values, previous) => {
       if(!gpuRenderer)return;
@@ -318,6 +329,8 @@ createApp({
     function updateMotion() { reducedMotion.value = media.matches; }
     onMounted(() => {
       updateMotion(); media.addEventListener('change', updateMotion);
+      window.addEventListener('hashchange',syncViewFromUrl);
+      syncViewFromUrl();
       try {
         const stored = JSON.parse(localStorage.getItem('value-blocks-palette-v1') || '[]');
         if (Array.isArray(stored)) savedColors.value = stored.filter(c => c && families.includes(c.family) && shades.includes(c.shade) && shades.includes(c.edgeShade)).slice(0, 10);
@@ -330,7 +343,7 @@ createApp({
       } catch(error) {gpuStats.value={...gpuStats.value,phase:'unavailable',error:'GPU renderer unavailable. CSS supports up to 1,000 blocks.'};console.error(error);}
       if(!useGpu.value)queue.setTarget(rawBlocks.value.length,{reset:true,animate:dropEnabled.value&&!reducedMotion.value,rate:buildRate.value});
     });
-    onUnmounted(() => { media.removeEventListener('change', updateMotion); clearTimeout(copyTimer); queue.stop(); gpuRenderer?.dispose(); observer?.disconnect(); });
-    return { activePane,typesVisited,inspectJournal,blockValue,valueSummary,currency,countShape,countSpacing,countModel,setCountView,panX,panY,panBy,centerPan,dragMode,changeZoom,fitView,viewKey,monthCalendar,monthCornerOpen,monthTotalsView,sceneMode,setSceneMode,timeScope,setTimeScope,selectTimeDate,timeShape,timeYearLayout,timeSpacing,timeAnchor,setTimeAnchor,selectedDate,timeFirst,timeMin,timeMax,updateTimeRange,timeOverrides,timeColorMode,timeModel,timePads,timeBoards,timeWeekLabels,timeLabels,weekdayNames,inspectorDay,inspectorCalendar,inspectorMonth,navigateTime,openTimeDate,resampleTime,setDayTotal,resetDayTotal,setTimeView,ValueBlockTime, gpuCanvas, gpuStats, gpuAvailable, rendererMode, useGpu, maxCount, desiredCount, effectiveRate, renderedBlocks, progress, building, buildRate, buildEstimate, count, seed, dropEnabled, autoFit, epoch, colorMode, groupShade, savedColors, paletteStatus, viewport, stageSize, bounds, sceneScale, replayDrop, shuffle, saveColor, removeColor, families, shades, family, shade, edgeShade, theme, finish, edges, contrast, rotationX, rotationY, zoom, motion, ground, layout, layouts, blocks, recipe, material, dragging, copyStatus, reducedMotion, startDrag, drag, stopDrag, resetView, copyMaterial, Math };
+    onUnmounted(() => { window.removeEventListener('hashchange',syncViewFromUrl); media.removeEventListener('change', updateMotion); clearTimeout(copyTimer); queue.stop(); gpuRenderer?.dispose(); observer?.disconnect(); });
+    return { activePane,activeView,labViews,typesVisited,inspectJournal,blockValue,valueSummary,currency,countShape,countSpacing,countModel,setCountView,panX,panY,panBy,centerPan,dragMode,changeZoom,fitView,viewKey,monthCalendar,monthCornerOpen,monthTotalsView,sceneMode,setSceneMode,timeScope,setTimeScope,selectTimeDate,timeShape,timeYearLayout,timeSpacing,timeAnchor,setTimeAnchor,selectedDate,timeFirst,timeMin,timeMax,updateTimeRange,timeOverrides,timeColorMode,timeModel,timePads,timeBoards,timeWeekLabels,timeLabels,weekdayNames,inspectorDay,inspectorCalendar,inspectorMonth,navigateTime,openTimeDate,resampleTime,setDayTotal,resetDayTotal,setTimeView,ValueBlockTime, gpuCanvas, gpuStats, gpuAvailable, rendererMode, useGpu, maxCount, desiredCount, effectiveRate, renderedBlocks, progress, building, buildRate, buildEstimate, count, seed, dropEnabled, autoFit, epoch, colorMode, groupShade, savedColors, paletteStatus, viewport, stageSize, bounds, sceneScale, replayDrop, shuffle, saveColor, removeColor, families, shades, family, shade, edgeShade, theme, finish, edges, contrast, rotationX, rotationY, zoom, motion, ground, layout, layouts, blocks, recipe, material, dragging, copyStatus, reducedMotion, startDrag, drag, stopDrag, resetView, copyMaterial, Math };
   }
 }).mount('#app');

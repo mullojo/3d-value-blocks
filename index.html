@@ -3,10 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A local material and motion study for three-dimensional value blocks.">
+  <meta name="description" content="Explore 3D value blocks, calendars, sample journals, and contribution types.">
+  <link rel="canonical" href="https://mullojo.github.io/3d-value-blocks/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Value Blocks">
+  <meta property="og:title" content="Value Blocks Lab | 3D Playground">
+  <meta property="og:description" content="Explore 3D value blocks, calendars, sample journals, and contribution types.">
+  <meta property="og:url" content="https://mullojo.github.io/3d-value-blocks/">
+  <meta property="og:image" content="https://mullojo.github.io/3d-value-blocks/docs/images/types-stack.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Colorful human, gift, and robot blocks arranged in a 3D stack.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Value Blocks Lab | 3D Playground">
+  <meta name="twitter:description" content="Explore 3D value blocks, calendars, sample journals, and contribution types.">
+  <meta name="twitter:image" content="https://mullojo.github.io/3d-value-blocks/docs/images/types-stack.jpg">
+  <meta name="twitter:image:alt" content="Colorful human, gift, and robot blocks arranged in a 3D stack.">
   <title>Value Blocks — Material playground</title>
   <link rel="stylesheet" href="vendor/tailwind.css">
-  <link rel="stylesheet" href="styles.css?v=5-value-studies">
+  <link rel="stylesheet" href="styles.css?v=6-tab-links">
   <link rel="stylesheet" href="journal.css?v=6-journal-5">
   <link rel="stylesheet" href="film-credits.css?v=9-qr-style">
   <link rel="stylesheet" href="special-blocks.css?v=2-variants">
@@ -25,13 +40,17 @@
   <script src="inputs.js?v=18-live-quantity" defer></script>
   <script src="cube-materials.js?v=1" defer></script>
   <script src="types.js?v=10-shared-materials" defer></script>
-  <script src="app.js?v=20-lazy-types" defer></script>
+  <script src="app.js?v=21-tab-links" defer></script>
 </head>
 <body>
 <div id="app" v-cloak>
 <div class="playground" :data-theme="theme" :style="material">
   <header class="flex items-center justify-between gap-4">
     <a class="wordmark" href="./index.html"><span class="brand-cube">◈</span> VALUE BLOCKS <span class="edition">/ LAB 004</span></a>
+    <nav class="playground-nav" aria-label="Project navigation">
+      <a href="lab.html">Real Value Blocks ↗</a>
+      <a href="gallery.html">Gallery ↗</a>
+    </nav>
     <button class="theme-button" @click="theme = theme === 'dark' ? 'light' : 'dark'" :aria-label="`Switch to ${theme === 'dark' ? 'light' : 'dark'} background`"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><template v-if="theme === 'dark'"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></template><path v-else d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"></path></svg><span>{{ theme === 'dark' ? 'Light' : 'Dark' }} canvas</span></button>
   </header>
 
@@ -41,7 +60,10 @@
       <span class="local-badge"><i></i> LOCAL PLAYGROUND</span>
     </section>
 
-    <div class="experiment-bar"><div><span class="eyebrow">ARRANGE VALUE BY</span><p>{{ activePane === 'types' ? 'Human value. Resources given. Effort saved.' : activePane === 'inputs' ? 'Record what matters.' : activePane === 'journal' ? 'Every block has a story. Give it a place.' : sceneMode === 'time' ? 'A day becomes a week. A year takes shape.' : 'One primitive. Every scale.' }}</p></div><div class="segmented experiment-switch" aria-label="Arrangement mode"><button @click="setSceneMode('counts')" :class="{active:activePane === 'blocks' && sceneMode === 'counts'}" :aria-pressed="activePane === 'blocks' && sceneMode === 'counts'">Counts</button><button @click="setSceneMode('time')" :class="{active:activePane === 'blocks' && sceneMode === 'time'}" :aria-pressed="activePane === 'blocks' && sceneMode === 'time'">Time</button><button @click="activePane='journal'" :class="{active:activePane === 'journal'}" :aria-pressed="activePane === 'journal'">Journal</button><button @click="activePane='inputs'" :class="{active:activePane === 'inputs'}" :aria-pressed="activePane === 'inputs'">Inputs</button><button @click="activePane='types'" :class="{active:activePane === 'types'}" :aria-pressed="activePane === 'types'">Types</button></div></div>
+    <div class="experiment-bar"><div><span class="eyebrow">ARRANGE VALUE BY</span><p>{{ activePane === 'types' ? 'Human value. Resources given. Effort saved.' : activePane === 'inputs' ? 'Record what matters.' : activePane === 'journal' ? 'Every block has a story. Give it a place.' : sceneMode === 'time' ? 'A day becomes a week. A year takes shape.' : 'One primitive. Every scale.' }}</p></div><nav class="segmented experiment-switch" aria-label="Lab views">
+      <a v-for="view in labViews" :key="view.id" :href="'#'+view.id"
+         :class="{active:activeView===view.id}" :aria-current="activeView===view.id?'page':null">{{view.label}}</a>
+    </nav></div>
     <types-lab v-if="typesVisited" v-show="activePane === 'types'" :visible="activePane === 'types'"></types-lab>
     <inputs-lab v-show="activePane === 'inputs'" :model-value="blockValue"></inputs-lab>
     <journal-lab :visible="activePane === 'journal'" v-show="activePane === 'journal'" v-model="blockValue" @inspect="inspectJournal"></journal-lab>

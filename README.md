@@ -2,6 +2,8 @@
 
 **Life recognized.** Value Blocks is an open-source project building toward a shared standard for recognizing human contributions, from everyday care to the work we do together. The Lab makes that value visible as stackable 3D blocks.
 
+## Page map
+
 Open any **GitHub Pages** link below to use that page in your browser. The local files are there if you’re working from a checkout.
 
 | GitHub Pages | What you’ll find | Local file |
@@ -10,27 +12,29 @@ Open any **GitHub Pages** link below to use that page in your browser. The local
 | [📖 Open Real Value Blocks ↗](https://mullojo.github.io/3d-value-blocks/lab.html) | See Bob and Lindsay’s actual work on the Lab and the estimated AI effort saved. | [lab.html](lab.html) |
 | [🖼️ Open the Gallery ↗](https://mullojo.github.io/3d-value-blocks/gallery.html) | Browse 46 screenshots from the first cube to the current project journal. | [gallery.html](gallery.html) |
 
+Find the project notes, ways to give, and earlier playable builds in the [documentation index](docs/README.md), [support guide](SUPPORT.md), and [Lab archive links](#lab).
+
 Built with Vue 3, Tailwind CSS 4, CSS 3D, and an optional WebGL2 renderer. This is an ongoing New Game economy design experiment: a place to explore visual language and interactions before building the larger systems behind them.
 
 [![Bob and Lindsay’s recorded work beside the translucent stack of estimated AI effort saved](docs/images/lab-journal.jpg)](https://mullojo.github.io/3d-value-blocks/lab.html)
 
 ## Lab
 
-Style a cube or explore five views of value in the playground. [Open the Lab](https://mullojo.github.io/3d-value-blocks/)
+Style a cube or open any of the five views directly. The URL follows the selected view, so you can share it or copy a tab’s link.
 
 | View | What you can try |
 | --- | --- |
-| **Count** | Style one cube or build large groups. Explore Tailwind palettes, face shading, edges, rotation, zoom, pan, and paced falling blocks. Keep the original CSS finish or switch to GPU rendering for counts up to 100,000. |
-| **Time** | Real calendar layouts for a day, week, month, or year. Explore daily towers, 3×3×3 cubits, compact spacing, and contribution-density gradients. |
-| **Journal** | Fictional life and project journals: daily flow, people with stacks, frame stories, and interactive scrolling film credits with a falling-block finale. Click entries for details. |
-| **Inputs** | Record, edit, and delete playful local entries using text parsing, row forms, project/team entry, or Tap Select. Watch people’s daily stacks grow. |
-| **Types** | Compare human, gift, and robot blocks, filter or restack them, explore project stories and contribution totals, and try embedded-Bitcoin human-block designs. |
+| [Count](https://mullojo.github.io/3d-value-blocks/#counts) | Style one cube or build large groups. Explore Tailwind palettes, face shading, edges, rotation, zoom, pan, and paced falling blocks. Keep the original CSS finish or switch to GPU rendering for counts up to 100,000. |
+| [Time](https://mullojo.github.io/3d-value-blocks/#time) | Real calendar layouts for a day, week, month, or year. Explore daily towers, 3×3×3 cubits, compact spacing, and contribution-density gradients. |
+| [Journal](https://mullojo.github.io/3d-value-blocks/#journal) | Fictional life and project journals: daily flow, people with stacks, frame stories, and interactive scrolling film credits with a falling-block finale. Click entries for details. |
+| [Inputs](https://mullojo.github.io/3d-value-blocks/#inputs) | Record, edit, and delete playful local entries using text parsing, row forms, project/team entry, or Tap Select. Watch people’s daily stacks grow. |
+| [Types](https://mullojo.github.io/3d-value-blocks/#types) | Compare human, gift, and robot blocks, filter or restack them, explore project stories and contribution totals, and try embedded-Bitcoin human-block designs. |
 
 The earlier [single-cube](https://mullojo.github.io/3d-value-blocks/archived/v1-simple-start/index.html), [paced CSS](https://mullojo.github.io/3d-value-blocks/archived/v2-paced-css/index.html), and [GPU count](https://mullojo.github.io/3d-value-blocks/archived/v3-gpu-counts/index.html) experiments remain available in `archived/`.
 
 ## Real Value Blocks
 
-[Explore the real project journal in 3D](https://mullojo.github.io/3d-value-blocks/lab.html), with Bob’s and Lindsay’s profiles, the recorded contributions, and linked human/robot stacks. Switch between estimate scenarios or select one of the seven work periods. This is a self-reference: the Lab uses its own blocks to tell the real story of making the Lab.
+[Explore the real project journal in 3D](https://mullojo.github.io/3d-value-blocks/lab.html), with Bob’s and Lindsay’s profiles, the recorded contributions, and linked human/robot stacks. Switch between estimate scenarios or select one of the seven work periods. The Lab’s Journal tab contains sample stories. Real Value Blocks records the work of making the project.
 
 This project now has its own value-block journal. The record recognizes **32 human blocks ≈ 32 hours · $3,200 of base human value**: Bob’s **21 confirmed blocks + 4 chat-estimated blocks**, plus **7 review and collaboration blocks for Lindsay, reported by Bob**. The latest chapter covers the guides, real project journal, gallery, and rendering improvements.
 
@@ -49,6 +53,19 @@ For the underlying numbers and evidence, explore the [structured contribution le
 [![Overview of all 46 Value Blocks design captures](docs/images/gallery-overview.jpg)](https://mullojo.github.io/3d-value-blocks/gallery.html)
 
 The gallery’s images are included locally in `gallery-assets/captures/`, so it works from a file or a static host without relying on a separate folder. See [publishing with GitHub Desktop and GitHub Pages](docs/PUBLISHING.md) to put the playground and gallery online.
+
+## Dependencies
+
+The site opens directly from HTML or runs on a static host. The browser libraries and generated assets ship with the repository.
+
+| Dependency | Version | Used for |
+| --- | --- | --- |
+| Vue | 3.5.44 | Interface state and templates in the Lab and Real Value Blocks |
+| Tailwind CSS | 4.3.4 | Precompiled styles and color palettes |
+| QR Code Generator | 1.4.4 | Local generation of QR assets |
+| jsQR | 1.4.0 | QR verification in the checks |
+
+The gallery uses plain JavaScript and CSS. The project renders its stacks with browser CSS 3D and WebGL2, uses Canvas 2D for cached journal thumbnails, and stores supported inputs and preferences in localStorage. Node.js 22 or newer runs local checks and asset generators. GitHub Actions checks Node 22 and 24. See the [third-party notices](THIRD_PARTY_NOTICES.md) for licenses.
 
 ## Run it
 
